@@ -1,0 +1,451 @@
+/* ==========================================================
+   Dashboard Penjadwalan Hemodialisis
+   Kelompok:
+   Rocky Armeddiani (P1337437124063)
+   Aulransyani Putri Kinasih (P1337437124087)
+   Mutiara Nabila (P1337437124088)
+   Salsa Dwi Ariyanti (P1337437124094)
+   Aziz Fatkhur Rahman (P1337437123131)
+========================================================== */
+
+:root {
+  --bg: #fff7fb;
+  --surface: #ffffff;
+  --surface-soft: #fff0f8;
+  --text: #5a4b81;
+  --muted: #8f7db3;
+  --line: #f4cfe3;
+
+  --primary: #ff7eb9;
+  --primary-soft: #ffe5f1;
+
+  --success: #2ec4b6;
+  --success-soft: #e8fffb;
+
+  --warning: #ffb703;
+  --warning-soft: #fff7dd;
+
+  --danger: #ff6b6b;
+  --danger-soft: #ffe8e8;
+
+  --dark: #7b5cff;
+
+  --radius: 20px;
+  --shadow: 0 8px 25px rgba(255, 126, 185, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  background: linear-gradient(180deg, #fff7fb, #f8f5ff);
+  color: var(--text);
+}
+
+/* HEADER */
+
+.topbar {
+  padding: 28px clamp(20px, 5vw, 72px);
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  background: linear-gradient(
+    135deg,
+    #ff9ecf,
+    #a18aff,
+    #7dd3fc
+  );
+  color: white;
+  box-shadow: 0 6px 25px rgba(161,138,255,.25);
+}
+
+.topbar h1 {
+  margin: 4px 0 8px;
+  font-size: clamp(1.7rem, 3vw, 2.8rem);
+}
+
+.subtitle {
+  margin: 0;
+  opacity: .95;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+/* BOX KELOMPOK */
+
+.group-box {
+  margin-top: 16px;
+  background: rgba(255,255,255,.25);
+  border: 1px solid rgba(255,255,255,.3);
+  backdrop-filter: blur(8px);
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.group-box h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.group-box ul {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.8;
+  font-size: .9rem;
+}
+
+.date-box {
+  min-width: 180px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 16px;
+  background: rgba(255,255,255,.15);
+  backdrop-filter: blur(6px);
+}
+
+.date-box span,
+.date-box strong {
+  display: block;
+}
+
+.date-box span {
+  font-size: .78rem;
+  opacity: .9;
+  margin-bottom: 4px;
+}
+
+/* CONTAINER */
+
+.container {
+  width: min(1180px, calc(100% - 32px));
+  margin: 24px auto 48px;
+}
+
+.notice {
+  background: #fff7dd;
+  border: 2px dashed #ffb703;
+  padding: 14px 16px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+
+/* SUMMARY */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  transition: .3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-card span {
+  display: block;
+  color: var(--muted);
+  font-size: .8rem;
+  margin-bottom: 6px;
+}
+
+.stat-card strong {
+  font-size: 1.8rem;
+  color: var(--primary);
+}
+
+/* SECTION */
+
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+  transition: .3s;
+}
+
+.section-card:hover {
+  transform: translateY(-3px);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.section-heading h2 {
+  margin: 4px 0 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* FORM */
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+select,
+input {
+  width: 100%;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: white;
+}
+
+select:focus,
+input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(255,126,185,.15);
+}
+
+.btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn.secondary {
+  background: linear-gradient(
+    135deg,
+    #ff7eb9,
+    #a18aff
+  );
+  color: white;
+}
+
+/* WARNING */
+
+.warning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.warning-card {
+  border-radius: 14px;
+  padding: 14px;
+  border: 1px solid;
+}
+
+.warning-card.warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.warning-card.danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.warning-card.success {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* TABLE */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+th,
+td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+th {
+  background: #fff0f8;
+  color: #8f7db3;
+}
+
+/* BADGES */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 90px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 800;
+}
+
+.badge-terjadwal,
+.badge-menunggu {
+  background: #ffe5f1;
+  color: #ff4fa0;
+}
+
+.badge-berlangsung {
+  background: #efe7ff;
+  color: #7b5cff;
+}
+
+.badge-selesai {
+  background: #e8fffb;
+  color: #00a884;
+}
+
+.badge-terlambat {
+  background: #fff7dd;
+  color: #e69a00;
+}
+
+.badge-batal {
+  background: #ffe8e8;
+  color: #ff5d5d;
+}
+
+/* GRID */
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 18px;
+}
+
+.machine-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.machine-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  background: var(--surface-soft);
+  transition: .3s;
+}
+
+.machine-card:hover {
+  transform: scale(1.03);
+}
+
+.machine-card.maintenance {
+  background: var(--danger-soft);
+}
+
+.machine-card.available {
+  background: var(--success-soft);
+}
+
+/* PROGRESS */
+
+.progress {
+  height: 12px;
+  background: #eee;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(
+    90deg,
+    #ff7eb9,
+    #a18aff,
+    #7dd3fc
+  );
+  transition: width .3s ease;
+}
+
+.mini-note {
+  margin-top: 22px;
+  border-left: 5px solid var(--primary);
+  background: var(--primary-soft);
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+
+.task-list {
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .summary-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .filters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .warning-grid,
+  .two-column {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filters,
+  .machine-grid {
+    grid-template-columns: 1fr;
+  }
+}
